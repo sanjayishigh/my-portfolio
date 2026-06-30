@@ -106,10 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         children: `
           try {
-            var t = localStorage.getItem('theme');
-            if (t === 'light') { document.documentElement.classList.remove('dark'); }
-            else { document.documentElement.classList.add('dark'); }
-          } catch(e) { document.documentElement.classList.add('dark'); }
+            var t = localStorage.getItem('portfolio-theme');
+            if (t === 'dark') { document.documentElement.classList.add('dark'); }
+            else { document.documentElement.classList.remove('dark'); }
+          } catch(e) { document.documentElement.classList.remove('dark'); }
         `,
       },
     ],
@@ -122,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>

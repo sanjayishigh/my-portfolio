@@ -372,7 +372,7 @@ function PortfolioInner() {
       {/* About */}
       <section id="about" className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
-          <SectionHeading eyebrow="About" title="The short version" />
+          <SectionHeading eyebrow="About" title="Summary" />
         </Reveal>
         <Reveal delay={0.1}>
           <div className="glass-strong p-6 sm:p-8">

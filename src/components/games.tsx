@@ -170,7 +170,7 @@ export function ReflexGame({ onScoreReport }: GameProps) {
 
   const bg =
     state === "go"
-      ? "bg-teal text-[#0b0f19]"
+      ? "bg-green-500 text-[#0b0f19]"
       : state === "wait"
       ? "bg-violet/30"
       : state === "early"
@@ -330,6 +330,9 @@ export function SnakeGame({ onScoreReport }: GameProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+      }
       if (e.key === "ArrowUp") setDir(0, -1);
       else if (e.key === "ArrowDown") setDir(0, 1);
       else if (e.key === "ArrowLeft") setDir(-1, 0);
@@ -359,8 +362,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
         s.snake.pop();
       }
       // draw
-      ctx.fillStyle = "rgba(11,15,25,0.4)";
-      ctx.fillRect(0, 0, GRID * CELL, GRID * CELL);
+      ctx.clearRect(0, 0, GRID * CELL, GRID * CELL);
       // food
       const g = ctx.createRadialGradient(s.food.x * CELL + CELL / 2, s.food.y * CELL + CELL / 2, 2, s.food.x * CELL + CELL / 2, s.food.y * CELL + CELL / 2, CELL / 2);
       g.addColorStop(0, "#fbbf24");
@@ -395,7 +397,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
         ref={canvasRef}
         width={GRID * CELL}
         height={GRID * CELL}
-        className="rounded-2xl border border-white/15 bg-black/20"
+        className="rounded-2xl border border-border bg-black/5 dark:bg-black/20"
         style={{ width: GRID * CELL, height: GRID * CELL, maxWidth: "100%" }}
       />
       <button
@@ -488,7 +490,7 @@ export function TargetGame({ onScoreReport }: GameProps) {
       {/* Canvas — bordered play area */}
       <div
         onClick={miss}
-        className="relative overflow-hidden rounded-xl border border-white/15 bg-black/20"
+        className="relative overflow-hidden rounded-xl border border-border bg-black/5 dark:bg-black/20"
         style={{ width: AREA, height: AREA, maxWidth: "100%" }}
       >
         {running && (
@@ -511,7 +513,7 @@ export function TargetGame({ onScoreReport }: GameProps) {
           />
         )}
         {!running && (
-          <div className="absolute inset-0 grid place-items-center bg-black/30 px-6 text-center backdrop-blur-sm">
+          <div className="absolute inset-0 grid place-items-center bg-white/30 dark:bg-black/30 px-6 text-center backdrop-blur-sm">
             <div className="flex flex-col items-center gap-3">
               <p className="font-display text-xl font-bold">
                 {played ? `Final: ${score} hits` : "Click the target as fast as you can"}
