@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -312,7 +312,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
     if (!over) overReported.current = false;
   }, [over, score, onScoreReport]);
 
-  const reset = () => {
+  const reset = useCallback(() => {
     stateRef.current = {
       snake: [{ x: 10, y: 10 }],
       dir: { x: 1, y: 0 },
@@ -321,7 +321,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
     };
     setScore(0);
     setOver(false);
-  };
+  }, []);
 
   const setDir = (dx: number, dy: number) => {
     const cur = stateRef.current.dir;
@@ -331,17 +331,18 @@ export function SnakeGame({ onScoreReport }: GameProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Enter"].includes(e.key)) {
         e.preventDefault();
       }
       if (e.key === "ArrowUp") setDir(0, -1);
       else if (e.key === "ArrowDown") setDir(0, 1);
       else if (e.key === "ArrowLeft") setDir(-1, 0);
       else if (e.key === "ArrowRight") setDir(1, 0);
+      else if (e.key === " " || e.key === "Enter") reset();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [reset]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");

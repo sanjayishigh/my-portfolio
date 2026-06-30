@@ -585,7 +585,7 @@ function PortfolioInner() {
 const GAMES = [
   { id: "reflex", label: "Reflex Test", Component: ReflexGame, instructions: "Wait for green, then click as fast as you can.", scoreLabel: "Time", scoreUnit: "ms", lowerIsBetter: true },
   { id: "target", label: "Target Hunt", Component: TargetGame, instructions: "Click the glowing target. Don't miss.", scoreLabel: "Hits", scoreUnit: "", lowerIsBetter: false },
-  { id: "snake", label: "Snake", Component: SnakeGame, instructions: "Arrow keys to move. Eat food. Don't crash.", scoreLabel: "Score", scoreUnit: "", lowerIsBetter: false },
+  { id: "snake", label: "Snake", Component: SnakeGame, instructions: "Arrow keys to move. Space/Enter to restart.", scoreLabel: "Score", scoreUnit: "", lowerIsBetter: false },
 ] as const;
 
 type GameStats = {
