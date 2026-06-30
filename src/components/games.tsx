@@ -167,6 +167,19 @@ export function ReflexGame({ onScoreReport }: GameProps) {
     }
   };
 
+  const clickRef = useRef(click);
+  useEffect(() => { clickRef.current = click; });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        clickRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   const bg =
@@ -468,6 +481,19 @@ export function TargetGame({ onScoreReport }: GameProps) {
     setPlayed(true);
     move();
   };
+
+  const startRefLatest = useRef(start);
+  useEffect(() => { startRefLatest.current = start; });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key === " " || e.key === "Enter") && !running) {
+        e.preventDefault();
+        startRefLatest.current();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [running]);
 
   const hit = (e: React.MouseEvent) => {
     e.stopPropagation();
