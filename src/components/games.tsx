@@ -365,10 +365,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
       // draw
       ctx.clearRect(0, 0, GRID * CELL, GRID * CELL);
       // food
-      const g = ctx.createRadialGradient(s.food.x * CELL + CELL / 2, s.food.y * CELL + CELL / 2, 2, s.food.x * CELL + CELL / 2, s.food.y * CELL + CELL / 2, CELL / 2);
-      g.addColorStop(0, "#fbbf24");
-      g.addColorStop(1, "#f59e0b");
-      ctx.fillStyle = g;
+      ctx.fillStyle = "#f59e0b";
       ctx.beginPath();
       ctx.arc(s.food.x * CELL + CELL / 2, s.food.y * CELL + CELL / 2, CELL / 2 - 2, 0, Math.PI * 2);
       ctx.fill();
@@ -403,11 +400,11 @@ export function SnakeGame({ onScoreReport }: GameProps) {
       />
       <div className="grid grid-cols-3 gap-2 mt-2 md:hidden">
         <div />
-        <button onClick={() => setDir(0, -1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Up"><ChevronUp className="w-6 h-6" /></button>
+        <button onClick={() => setDir(0, -1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95 touch-manipulation" aria-label="Up"><ChevronUp className="w-6 h-6" /></button>
         <div />
-        <button onClick={() => setDir(-1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Left"><ChevronLeft className="w-6 h-6" /></button>
-        <button onClick={() => setDir(0, 1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Down"><ChevronDown className="w-6 h-6" /></button>
-        <button onClick={() => setDir(1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Right"><ChevronRight className="w-6 h-6" /></button>
+        <button onClick={() => setDir(-1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95 touch-manipulation" aria-label="Left"><ChevronLeft className="w-6 h-6" /></button>
+        <button onClick={() => setDir(0, 1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95 touch-manipulation" aria-label="Down"><ChevronDown className="w-6 h-6" /></button>
+        <button onClick={() => setDir(1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95 touch-manipulation" aria-label="Right"><ChevronRight className="w-6 h-6" /></button>
       </div>
       <button
         onClick={reset}
@@ -421,8 +418,7 @@ export function SnakeGame({ onScoreReport }: GameProps) {
 
 export function TargetGame({ onScoreReport }: GameProps) {
   const AREA = 480;
-  const SIZE = 60;
-  const [pos, setPos] = useState({ x: AREA / 2 - SIZE / 2, y: AREA / 2 - SIZE / 2 });
+  const [pos, setPos] = useState({ x: 43.75, y: 43.75 });
   const [score, setScore] = useState(0);
   const [misses, setMisses] = useState(0);
   const [time, setTime] = useState(20);
@@ -440,8 +436,8 @@ export function TargetGame({ onScoreReport }: GameProps) {
 
   const move = () => {
     setPos({
-      x: Math.random() * (AREA - SIZE),
-      y: Math.random() * (AREA - SIZE),
+      x: Math.random() * 87.5,
+      y: Math.random() * 87.5,
     });
   };
 
@@ -505,16 +501,16 @@ export function TargetGame({ onScoreReport }: GameProps) {
         {running && (
           <motion.button
             onClick={hit}
-            animate={{ left: pos.x, top: pos.y, scale: [1, 1.15, 1] }}
+            animate={{ left: `${pos.x}%`, top: `${pos.y}%`, scale: [1, 1.15, 1] }}
             transition={{
               left: { type: "spring", stiffness: 220, damping: 18 },
               top: { type: "spring", stiffness: 220, damping: 18 },
               scale: { repeat: Infinity, duration: 1 },
             }}
-            className="absolute rounded-full"
+            className="absolute rounded-full touch-manipulation"
             style={{
-              width: SIZE,
-              height: SIZE,
+              width: "12.5%",
+              height: "12.5%",
               background: "radial-gradient(circle, #fbbf24 0%, #f59e0b 70%, transparent 100%)",
               boxShadow: "0 0 30px rgba(245,158,11,0.6)",
             }}
