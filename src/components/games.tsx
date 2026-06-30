@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 export type GameProps = {
   onScoreReport?: (score: number) => void;
@@ -199,7 +200,7 @@ export function ReflexGame({ onScoreReport }: GameProps) {
       <button
         onClick={click}
         className={`grid place-items-center rounded-2xl border border-white/15 font-display text-3xl font-bold transition-colors ${bg}`}
-        style={{ width: AREA, height: AREA, maxWidth: "100%" }}
+        style={{ width: AREA, height: "auto", aspectRatio: "1 / 1", maxWidth: "100%" }}
       >
         {label}
       </button>
@@ -398,8 +399,16 @@ export function SnakeGame({ onScoreReport }: GameProps) {
         width={GRID * CELL}
         height={GRID * CELL}
         className="rounded-2xl border border-border bg-black/5 dark:bg-black/20"
-        style={{ width: GRID * CELL, height: GRID * CELL, maxWidth: "100%" }}
+        style={{ width: GRID * CELL, height: "auto", aspectRatio: "1 / 1", maxWidth: "100%" }}
       />
+      <div className="grid grid-cols-3 gap-2 mt-2 md:hidden">
+        <div />
+        <button onClick={() => setDir(0, -1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Up"><ChevronUp className="w-6 h-6" /></button>
+        <div />
+        <button onClick={() => setDir(-1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Left"><ChevronLeft className="w-6 h-6" /></button>
+        <button onClick={() => setDir(0, 1)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Down"><ChevronDown className="w-6 h-6" /></button>
+        <button onClick={() => setDir(1, 0)} className="glass rounded-xl p-3 flex items-center justify-center hover-lift active:scale-95" aria-label="Right"><ChevronRight className="w-6 h-6" /></button>
+      </div>
       <button
         onClick={reset}
         className="rounded-full bg-white/10 px-6 py-2 text-sm font-medium hover:bg-white/15"
@@ -491,7 +500,7 @@ export function TargetGame({ onScoreReport }: GameProps) {
       <div
         onClick={miss}
         className="relative overflow-hidden rounded-xl border border-border bg-black/5 dark:bg-black/20"
-        style={{ width: AREA, height: AREA, maxWidth: "100%" }}
+        style={{ width: AREA, height: "auto", aspectRatio: "1 / 1", maxWidth: "100%" }}
       >
         {running && (
           <motion.button
