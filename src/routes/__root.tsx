@@ -77,11 +77,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sanjay C M — 3yr Engineering Student · ML · Data Analysis · Full-Stack" },
+      { title: "Sanjay's Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of Sanjay C M, ECE student at RVCE building toward SDE, Data Analyst, and MLOps roles — applied ML, full-stack, and data systems.",
+          "Portfolio of Sanjay C M, ETE student at RVCE building toward SDE, Data Analyst, and MLOps roles — applied ML, full-stack, and data systems.",
       },
       { name: "author", content: "Sanjay C M" },
       { property: "og:title", content: "Sanjay C M — Software Engineer · ML & Data Systems" },

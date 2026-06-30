@@ -25,11 +25,11 @@ import portraitAsset from "@/assets/sanjay.jpeg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sanjay C M — 3rd year Engineering Student · ML & Data Systems" },
+      { title: "Sanjay's Portfolio" },
       {
         name: "description",
         content:
-          "Sanjay C M — ECE student at RVCE building toward SDE, Data Analyst, and MLOps roles. Applied ML, full-stack, and data systems.",
+          "Sanjay C M — ETE student at RVCE building toward SDE, Data Analyst, and MLOps roles. Applied ML, full-stack, and data systems.",
       },
     ],
   }),

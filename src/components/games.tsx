@@ -170,7 +170,7 @@ export function ReflexGame({ onScoreReport }: GameProps) {
 
   const bg =
     state === "go"
-      ? "bg-green-500 text-[#0b0f19]"
+      ? "bg-green-400 text-[#0b0f19]"
       : state === "wait"
       ? "bg-violet/30"
       : state === "early"
