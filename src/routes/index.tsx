@@ -377,9 +377,10 @@ function PortfolioInner() {
         <Reveal delay={0.1}>
           <div className="glass-strong p-6 sm:p-8">
             <p className="text-lg leading-relaxed text-foreground/90">
-              I'm an Electronics and Telecommunication Engineering student at RV College of Engineering,
-              Bengaluru, with a strong interest in machine learning, data analytics, and full-stack development.
-              I've built multiple machine learning and full-stack projects, including speech model fine-tuning, power grid anomaly detection systems, and the web applications and dashboards that support them. I'm seeking opportunities in Software Engineering, Data Analytics, and MLOps.
+              I'm a final year Engineering student at RV College of Engineering, Bengaluru. 
+              I've built projects across full-stack development, data analytics, and machine learning. 
+              I enjoy exploring new technologies and applying them to solve real-world problems.
+
 
             </p>
           </div>
